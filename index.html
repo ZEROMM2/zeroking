@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 متجر زيرو كينج | ماب السرقة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- شاشة الترحيب -->
+<div id="splash">
+    <div class="splash-content">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ZeroKing&backgroundColor=FFD700&mouth=smile&eyes=happy" 
+             class="owner-img" 
+             alt="زيرو كينج">
+        <h1>متجر زيرو كينج</h1>
+        <p>المتجر الرسمي لماب السرقة</p>
+        <div class="loading">
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الموقع الرئيسي -->
+<div id="main" class="hidden">
+    <!-- الهيدر -->
+    <header>
+        <div class="header-top">
+            <div class="store-info">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ZeroKing&backgroundColor=FFD700&mouth=smile&eyes=happy" 
+                     class="owner-small" alt="زيرو كينج">
+                <div>
+                    <h1><i class="fas fa-crown"></i> متجر زيرو كينج</h1>
+                    <p class="store-tagline">أفضل الأسعار - توصيل فوري - ضمان 100%</p>
+                </div>
+            </div>
+            
+            <!-- عربة التسوق -->
+            <div class="cart-section">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                    <span class="cart-text">عربة التسوق</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- العملات -->
+        <div class="currency-section">
+            <span>العملة:</span>
+            <div class="currency-buttons">
+                <button class="currency-btn active" onclick="switchCurrency('usd')">
+                    <i class="fas fa-dollar-sign"></i> دولار
+                </button>
+                <button class="currency-btn" onclick="switchCurrency('egp')">
+                    <i class="fas fa-pound-sign"></i> جنيه
+                </button>
+                <button class="currency-btn" onclick="switchCurrency('kwd')">
+                    <i class="fas fa-dinar-sign"></i> دينار
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- البحث -->
+    <div class="search-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج..." oninput="filterProducts()">
+        </div>
+    </div>
+
+    <!-- المنتجات -->
+    <section class="products-section">
+        <h2><i class="fas fa-shopping-cart"></i> المنتجات المتاحة</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- المنتجات تظهر هنا -->
+        </div>
+    </section>
+
+    <!-- قسم المطور -->
+    <section class="developer-section">
+        <div class="developer-card">
+            <div class="developer-header">
+                <h3><i class="fas fa-code"></i> مطور الموقع</h3>
+            </div>
+            <div class="developer-info">
+                <div class="developer-logo">
+                    <span class="logo-text">ZERO</span>
+                </div>
+                <p class="developer-desc">
+                    موقعك مبرمج بخبرة عالية بواسطة <strong>ZERO</strong><br>
+                    تصميم وإدارة مواقع احترافية لمتاجر Roblox
+                </p>
+                <div class="developer-contact">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>01011294483</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>واتساب المطور</span>
+                    </div>
+                </div>
+                <p class="dev-note">لطلب موقع مشابه أو تطوير موقعك الحالي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-info-circle"></i> معلومات المتجر</h4>
+                <p>متجر زيرو كينج</p>
+                <p>متخصص في ماب السرقة</p>
+                <p>توصيل فوري بعد الدفع</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> للطلب والدفع</h4>
+                <p><i class="fab fa-whatsapp"></i> واتساب: 01558983224</p>
+                <p>متاح 24 ساعة</p>
+                <p>رد فوري خلال 5 دقائق</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-shield-alt"></i> ضماناتنا</h4>
+                <p>✅ منتجات أصلية 100%</p>
+                <p>✅ تسليم فوري</p>
+                <p>✅ استرجاع في حالة المشاكل</p>
+            </div>
+        </div>
+        
+        <!-- أزرار عائمة -->
+        <div class="floating-buttons">
+            <button class="float-btn cart-float" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="float-count" id="floatCount">0</span>
+            </button>
+            
+            <a href="https://wa.me/201558983224" class="float-btn whatsapp-float" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 متجر زيرو كينج. جميع الحقوق محفوظة.</p>
+            <p class="developer-credit">تم التطوير بواسطة <strong>ZERO</strong> - 01011294483</p>
+        </div>
+    </footer>
+</div>
+
+<!-- عربة التسوق الجانبية -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> عربة التسوق</h3>
+        <button class="close-cart" onclick="toggleCart()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <div class="empty-cart" id="emptyCart">
+            <i class="fas fa-shopping-basket"></i>
+            <p>العربة فارغة</p>
+            <p>أضف منتجات من المتجر</p>
+        </div>
+    </div>
+    
+    <div class="cart-summary">
+        <div class="summary-row">
+            <span>عدد المنتجات:</span>
+            <strong id="summaryCount">0</strong>
+        </div>
+        <div class="summary-row">
+            <span>المجموع:</span>
+            <strong id="summaryTotal">0 $</strong>
+        </div>
+        
+        <div class="cart-actions">
+            <button class="clear-cart" onclick="clearCart()">
+                <i class="fas fa-trash"></i> إفراغ العربة
+            </button>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> إتمام الطلب
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- واجهة الشراء -->
+<div id="checkoutModal" class="checkout-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-shopping-cart"></i> تأكيد الطلب</h3>
+            <button onclick="closeCheckout()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body" id="checkoutBody">
+            <!-- محتوى الطلب -->
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
